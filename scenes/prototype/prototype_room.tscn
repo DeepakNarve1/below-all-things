@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://dxad2xs0aulm8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cls6u"]
+size = Vector2(1920, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gakhp"]
+size = Vector2(320, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p6j55"]
+size = Vector2(40, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_23pre"]
+size = Vector2(40, 1000)
+
+[node name="PrototypeRoom" type="Node2D" unique_id=1855116062]
+
+[node name="Environment" type="Node2D" parent="." unique_id=1190519515]
+
+[node name="Floor" type="StaticBody2D" parent="Environment" unique_id=673287447]
+position = Vector2(960, 1040)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Floor" unique_id=1191392921]
+shape = SubResource("RectangleShape2D_cls6u")
+
+[node name="Visual" type="ColorRect" parent="Environment/Floor" unique_id=1458344534]
+offset_left = -960.0
+offset_top = -40.0
+offset_right = 960.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="Platform01" type="StaticBody2D" parent="Environment" unique_id=858491693]
+position = Vector2(510, 860)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Platform01" unique_id=197200527]
+shape = SubResource("RectangleShape2D_gakhp")
+
+[node name="Visual" type="ColorRect" parent="Environment/Platform01" unique_id=1843106895]
+offset_left = -160.0
+offset_top = -20.0
+offset_right = 160.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="Platform02" type="StaticBody2D" parent="Environment" unique_id=1878272672]
+position = Vector2(950, 740)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Platform02" unique_id=1843178581]
+shape = SubResource("RectangleShape2D_gakhp")
+
+[node name="Visual" type="ColorRect" parent="Environment/Platform02" unique_id=87163821]
+offset_left = -160.0
+offset_top = -20.0
+offset_right = 160.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="Platform03" type="StaticBody2D" parent="Environment" unique_id=979629275]
+position = Vector2(1390, 620)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Platform03" unique_id=649325068]
+shape = SubResource("RectangleShape2D_gakhp")
+
+[node name="Visual" type="ColorRect" parent="Environment/Platform03" unique_id=1228441094]
+offset_left = -160.0
+offset_top = -20.0
+offset_right = 160.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="Platform04" type="StaticBody2D" parent="Environment" unique_id=100785502]
+position = Vector2(1680, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Platform04" unique_id=1414795038]
+shape = SubResource("RectangleShape2D_gakhp")
+
+[node name="Visual" type="ColorRect" parent="Environment/Platform04" unique_id=161460219]
+offset_left = -160.0
+offset_top = -20.0
+offset_right = 160.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Environment" unique_id=1446517204]
+position = Vector2(20, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/LeftWall" unique_id=1869968540]
+shape = SubResource("RectangleShape2D_p6j55")
+
+[node name="Visual" type="ColorRect" parent="Environment/LeftWall" unique_id=170545077]
+offset_left = -20.0
+offset_top = -500.0
+offset_right = 20.0
+offset_bottom = 500.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="Environment" unique_id=1019870483]
+position = Vector2(1900, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/RightWall" unique_id=1668446193]
+shape = SubResource("RectangleShape2D_23pre")
+
+[node name="Visual" type="ColorRect" parent="Environment/RightWall" unique_id=1318254077]
+offset_left = -20.0
+offset_top = -500.0
+offset_right = 20.0
+offset_bottom = 500.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1378117928]
+
+[node name="PlayerSpawn" type="Marker2D" parent="SpawnPoints" unique_id=879962280]
+position = Vector2(200, 900)
