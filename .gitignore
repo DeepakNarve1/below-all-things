@@ -1,0 +1,22 @@
+# Godot 4+ generated files
+.godot/
+/android/
+
+# Generated translations
+*.translation
+
+# Exported game builds
+/builds/
+/exports/
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local editor configuration
+.vscode/
+.idea/
+
+# Export credentials
+export_credentials.cfg
