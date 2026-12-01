@@ -2,26 +2,57 @@
 extends CharacterBody2D
 
 @export_group("Horizontal Movement")
-## Maximum horizontal movement speed in pixels per second.
 @export var move_speed: float = 320.0
+@export var ground_acceleration: float = 2400.0
+@export var ground_deceleration: float = 3200.0
+@export var air_acceleration: float = 1400.0
+@export var air_deceleration: float = 1000.0
 
 @export_group("Vertical Movement")
-## Downward acceleration in pixels per second squared.
 @export var gravity: float = 1600.0
-
-## Initial upward velocity when jumping.
 @export var jump_velocity: float = -880.0
-
-## Maximum downward velocity.
 @export var max_fall_speed: float = 1200.0
+
+@export_group("Jump Forgiveness")
+@export var coyote_time: float = 0.10
+@export var jump_buffer_time: float = 0.12
+
+@export_group("Jump Control")
+@export_range(0.0, 1.0, 0.05)
+var jump_cut_multiplier: float = 0.45
+
+var _coyote_timer: float = 0.0
+var _jump_buffer_timer: float = 0.0
+var _jump_cut_available: bool = false
 
 
 func _physics_process(delta: float) -> void:
+	_update_jump_timers(delta)
 	_handle_gravity(delta)
 	_handle_jump()
-	_handle_horizontal_movement()
+	_handle_jump_cut()
+	_handle_horizontal_movement(delta)
 
 	move_and_slide()
+
+
+func _update_jump_timers(delta: float) -> void:
+	if is_on_floor():
+		_coyote_timer = coyote_time
+		_jump_cut_available = false
+	else:
+		_coyote_timer = maxf(
+			_coyote_timer - delta,
+			0.0
+		)
+
+	if Input.is_action_just_pressed("jump"):
+		_jump_buffer_timer = jump_buffer_time
+	else:
+		_jump_buffer_timer = maxf(
+			_jump_buffer_timer - delta,
+			0.0
+		)
 
 
 func _handle_gravity(delta: float) -> void:
@@ -33,14 +64,53 @@ func _handle_gravity(delta: float) -> void:
 
 
 func _handle_jump() -> void:
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	var can_jump: bool = (
+		is_on_floor() or _coyote_timer > 0.0
+	)
+
+	var jump_requested: bool = (
+		Input.is_action_just_pressed("jump")
+		or _jump_buffer_timer > 0.0
+	)
+
+	if jump_requested and can_jump:
 		velocity.y = jump_velocity
 
+		_coyote_timer = 0.0
+		_jump_buffer_timer = 0.0
+		_jump_cut_available = true
 
-func _handle_horizontal_movement() -> void:
+
+func _handle_jump_cut() -> void:
+	if velocity.y >= 0.0:
+		_jump_cut_available = false
+		return
+
+	if (
+		_jump_cut_available
+		and not Input.is_action_pressed("jump")
+	):
+		velocity.y *= jump_cut_multiplier
+		_jump_cut_available = false
+
+
+func _handle_horizontal_movement(delta: float) -> void:
 	var direction: float = Input.get_axis(
 		"move_left",
         "move_right"
 	)
 
-	velocity.x = direction * move_speed
+	var target_speed: float = direction * move_speed
+	var grounded: bool = is_on_floor() and velocity.y >= 0.0
+	var rate: float
+
+	if not is_zero_approx(direction):
+		rate = ground_acceleration if grounded else air_acceleration
+	else:
+		rate = ground_deceleration if grounded else air_deceleration
+
+	velocity.x = move_toward(
+		velocity.x,
+		target_speed,
+		rate * delta
+	)
