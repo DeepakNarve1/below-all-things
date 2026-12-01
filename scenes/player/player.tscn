@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://crrbv88tskik7"]
 
+[ext_resource type="Script" uid="uid://7hd0fjaljb84" path="res://scenes/player/player.gd" id="1_8afob"]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cls6u"]
 radius = 32.0
 height = 128.0
 
 [node name="Player" type="CharacterBody2D" unique_id=151922008]
 collision_layer = 2
+script = ExtResource("1_8afob")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1241095814]
 shape = SubResource("CapsuleShape2D_cls6u")
