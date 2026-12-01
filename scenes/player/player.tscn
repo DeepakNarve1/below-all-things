@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://crrbv88tskik7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cls6u"]
+radius = 32.0
+height = 128.0
+
+[node name="Player" type="CharacterBody2D" unique_id=151922008]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1241095814]
+shape = SubResource("CapsuleShape2D_cls6u")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1944442779]
+
+[node name="PlaceHolder" type="ColorRect" parent="Visuals" unique_id=291407695]
+offset_left = -32.0
+offset_top = -64.0
+offset_right = 32.0
+offset_bottom = 64.0
+mouse_filter = 2
+color = Color(0.39607844, 0.7490196, 0.64705884, 1)
+
+[node name="Markers" type="Node2D" parent="." unique_id=379355107]
+
+[node name="Feet" type="Marker2D" parent="Markers" unique_id=1976547347]
+position = Vector2(0, 64)
+
+[node name="Center" type="Marker2D" parent="Markers" unique_id=1795877201]
