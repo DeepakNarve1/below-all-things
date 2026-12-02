@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://d1dpjwdbcqfr5"]
+
+[ext_resource type="PackedScene" uid="uid://crrbv88tskik7" path="res://scenes/player/player.tscn" id="1_go13o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cls6u"]
+size = Vector2(2400, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ynhm"]
+size = Vector2(40, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8rrus"]
+size = Vector2(40, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_claab"]
+size = Vector2(320, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4fpwd"]
+size = Vector2(320, 40)
+
+[node name="CombatTestRoom" type="Node2D" unique_id=853817444]
+
+[node name="Environment" type="Node2D" parent="." unique_id=771073847]
+
+[node name="Floor" type="StaticBody2D" parent="Environment" unique_id=1129591810]
+position = Vector2(1200, 1040)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Floor" unique_id=1482108887]
+shape = SubResource("RectangleShape2D_cls6u")
+
+[node name="Visual" type="ColorRect" parent="Environment/Floor" unique_id=1362355132]
+offset_left = -1200.0
+offset_top = -40.0
+offset_right = 1200.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Environment" unique_id=1921905067]
+position = Vector2(20, 500)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/LeftWall" unique_id=2079837746]
+shape = SubResource("RectangleShape2D_4ynhm")
+
+[node name="Visual" type="ColorRect" parent="Environment/LeftWall" unique_id=815284248]
+offset_left = -20.0
+offset_top = -500.0
+offset_right = 20.0
+offset_bottom = 500.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="Environment" unique_id=920652162]
+position = Vector2(2380, 500)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/RightWall" unique_id=2112242078]
+shape = SubResource("RectangleShape2D_8rrus")
+
+[node name="Visual" type="ColorRect" parent="Environment/RightWall" unique_id=1994496602]
+offset_left = -20.0
+offset_top = -500.0
+offset_right = 20.0
+offset_bottom = 500.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="Platform01" type="StaticBody2D" parent="Environment" unique_id=1235513607]
+position = Vector2(450, 840)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Platform01" unique_id=1534993340]
+shape = SubResource("RectangleShape2D_claab")
+
+[node name="Visual" type="ColorRect" parent="Environment/Platform01" unique_id=1402042509]
+offset_left = -160.0
+offset_top = -20.0
+offset_right = 160.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="Platform02" type="StaticBody2D" parent="Environment" unique_id=1787032162]
+position = Vector2(1950, 840)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Platform02" unique_id=212375944]
+shape = SubResource("RectangleShape2D_4fpwd")
+
+[node name="Visual" type="ColorRect" parent="Environment/Platform02" unique_id=2121285413]
+offset_left = -160.0
+offset_top = -20.0
+offset_right = 160.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.39607844, 0.44313726, 0.5019608, 1)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=462319353]
+
+[node name="PlayerSpawn" type="Marker2D" parent="SpawnPoints" unique_id=1752929997]
+position = Vector2(350, 900)
+
+[node name="EnemySpawn" type="Marker2D" parent="SpawnPoints" unique_id=1363013024]
+position = Vector2(1600, 900)
+
+[node name="Player" parent="." unique_id=151922008 instance=ExtResource("1_go13o")]
+position = Vector2(350, 900)
