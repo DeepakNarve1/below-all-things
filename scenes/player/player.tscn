@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://crrbv88tskik7"]
 
 [ext_resource type="Script" uid="uid://7hd0fjaljb84" path="res://scenes/player/player.gd" id="1_8afob"]
+[ext_resource type="PackedScene" uid="uid://bhck0sv2iahm3" path="res://systems/components/health/health_component.tscn" id="2_dovo2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cls6u"]
 radius = 32.0
@@ -56,3 +57,5 @@ drag_left_margin = 0.15
 drag_top_margin = 0.1
 drag_right_margin = 0.15
 drag_bottom_margin = 0.1
+
+[node name="HealthComponent" parent="." unique_id=1045068465 instance=ExtResource("2_dovo2")]
